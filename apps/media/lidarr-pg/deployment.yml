@@ -1,0 +1,86 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lidarr
+  namespace:  media
+  labels:
+    app: lidarr
+spec:
+  selector:
+    matchLabels:
+      app: lidarr
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: lidarr
+        app.kubernetes.io/name: lidarr
+    spec:
+      restartPolicy: Always
+      containers:
+          # docker create --name=postgres17 \
+          #     -e POSTGRES_PASSWORD=qstick \
+          #     -e POSTGRES_USER=qstick \
+          #     -e POSTGRES_DB=lidarr-main \
+          #     -p 5432:5432/tcp \
+          #     -v /path/to/appdata/postgres17:/var/lib/postgresql/data \
+          #     postgres:17
+        - name: postgres19
+          image:  postgres:19.0
+          ports:
+            - containerPort: 5432
+              # protocol: TCP
+          volumeMounts:
+          - name: lidarr-postgres
+            mountPath:  /var/lib/postgresql/data
+          envFrom:
+          - secretRef:
+              name: lidarr-secrets
+
+        # - name: lidarr
+        #   image: lscr.io/linuxserver/lidarr:3.1.6
+        #   resources:
+        #     limits:
+        #       cpu: 8
+        #       memory: 4Gi
+        #     requests:
+        #       cpu: 100m
+        #       memory: 50Mi
+        #   ports:
+        #     - containerPort: 8686
+        #   volumeMounts:
+        #   - name: lidarr-music-nfs
+        #     mountPath:  /music
+        #   - name: lidarr-downloads-nfs
+        #     mountPath:  /data
+        #   - name: lidarr-config
+        #     mountPath:  /config
+        #   # - name: lidarr-backup
+        #   #   mountPath:  /config/Backups
+        #   env:
+        #   - name: PUID
+        #     value:  "1000"
+        #   - name: PGID
+        #     value:  "1000"
+        #   - name: TZ
+        #     value:  America/New_York
+      volumes:
+        # - name: lidarr-music-nfs
+        #   hostPath:
+        #     path: /mnt/mobius/Music/library
+        #     type: Directory
+        # - name: lidarr-downloads-nfs
+        #   hostPath:
+        #     path: /mnt/mobius/temp/qbittorrent/
+        #     type: Directory
+        # - name: lidarr-config
+        #   persistentVolumeClaim:
+        #     claimName:  lidarr-config-pvc
+        - name: lidarr-postgres
+          persistentVolumeClaim:
+            claimName:  lidarr-postgres-pvc
+        # - name: lidarr-backup
+        #   persistentVolumeClaim:
+        #     claimName:  lidarr-nfs-bkup-pvc

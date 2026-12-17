@@ -11,6 +11,6 @@ spec:
   accessModes:
     - ReadWriteMany
   nfs:
-    path: /mnt/storage_node/temp/qbittorrent
+    path: /mnt/storage_node/temp/qbittorrent/downloads
     server: 192.168.11.2
   persistentVolumeReclaimPolicy: Retain

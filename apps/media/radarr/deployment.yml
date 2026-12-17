@@ -21,16 +21,16 @@ spec:
       restartPolicy: Always
       containers:
         - name: radarr
-          image: lscr.io/linuxserver/radarr:6.3.0@sha256:a45b5ab0f850f39edb4cc9c95bbd967b52ddc3d4574a4dfb45561177db6c88f4
+          image: radarr/radarr:1.3.32
           resources:
             limits:
-              cpu: 2
-              memory: 2Gi
+              cpu: 8
+              memory: 8Gi
             requests:
               cpu: 100m
               memory: 50Mi
           ports:
-            - containerPort: 7878
+            - containerPort: 6262
           volumeMounts:
           - name: radarr-movies-nfs
             mountPath:  /movies
@@ -38,8 +38,8 @@ spec:
             mountPath:  /downloads
           - name: radarr-config
             mountPath:  /config
-          - name: radarr-backup
-            mountPath:  /config/Backups
+          # - name: radarr-backup
+          #   mountPath:  /config/Backups
           env:
           - name: PUID
             value:  "1000"
@@ -48,17 +48,25 @@ spec:
           - name: TZ
             value:  America/New_York
       volumes:
+        - name: radarr-config
+          persistentVolumeClaim:
+            claimName:  radarr-config-pvc
         - name: radarr-movies-nfs
           hostPath:
             path: /mnt/mobius/Video/Movies
+            type: Directory
+        - name: radarr-shows-nfs
+          hostPath:
+            path: /mnt/mobius/Video/TV-shows
+            type: Directory
+        - name: radarr-music-nfs
+          hostPath:
+            path: /mnt/mobius/Video/Music/library
             type: Directory
         - name: radarr-downloads-nfs
           hostPath:
             path: /mnt/mobius/temp/qbittorrent/downloads
             type: Directory
-        - name: radarr-config
-          persistentVolumeClaim:
-            claimName:  radarr-config-pvc
-        - name: radarr-backup
-          persistentVolumeClaim:
-            claimName:  radarr-nfs-bkup-pvc
+        # - name: radarr-backup
+        #   persistentVolumeClaim:
+        #     claimName:  radarr-nfs-bkup-pvc

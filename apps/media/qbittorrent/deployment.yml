@@ -21,19 +21,20 @@ spec:
       restartPolicy: Always
       hostname: qbittorrent
       subdomain: internal
-      initContainers:
-      # use the default wireguard config
-      - name: init-qbittorrent-qbt-config
-        image: busybox@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
-        command: ["sh", "-c", "mkdir -p /config/openvpn && cp /pia/*.ovpn /config/openvpn/"]
-        volumeMounts:
-        - name: qbittorrent-config
-          mountPath:  /config
-        - name: pia-ovpn-config
-          mountPath:  /pia
+      # initContainers:
+      # # use the default wireguard config
+      # - name: init-qbittorrent-qbt-config
+      #   image: busybox@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+      #   command: ["sh", "-c", "mkdir -p /config/openvpn && cp /pia/*.ovpn /config/openvpn/"]
+      #   volumeMounts:
+      #   - name: qbittorrent-config
+      #     mountPath:  /config
+      #   - name: pia-ovpn-config
+      #     mountPath:  /pia
       containers:
         - name: qbittorrent
-          image: binhex/arch-qbittorrentvpn:latest
+          # image: binhex/arch-qbittorrentvpn:latest
+          image:  lscr.io/linuxserver/qbittorrent:latest
           resources:
             limits:
               cpu: 16
@@ -44,47 +45,46 @@ spec:
           ports:
             - containerPort: 8080
           env:
-          # these 3 might need to change
           - name: PUID
             value:  "1000"
           - name: PGID
             value:  "1000"
-          - name: UMASK
-            value:  "002"
+          - name: WEBUI_PORT
+            value:  "8080"
           - name: TZ
             value:  "America/New_York"
-          - name: VPN_ENABLED
-            value:  "yes"
-          - name: VPN_PROV
-            value:  "pia"
-          - name: VPN_CLIENT
-            value: "openvpn"
-          - name: ENABLE_STARTUP_SCRIPTS
-            value: "no"
-          - name: ENABLE_PRIVOXY
-            value: "yes"
-          - name: STRICT_PORT_FORWARD
-            value: "yes"
-          - name: USERSPACE_WIREGUARD
-            value: "no"
-          - name: ENABLE_SOCKS
-            value: "yes"
-          - name: SOCKS_USER
-            value: "admin"
-          - name: SOCKS_PASS
-            value: "socks"
-          - name: LAN_NETWORK
-            value:  "192.168.0.0/16"
-          - name: VPN_USER
-            valueFrom:
-              secretKeyRef:
-                name: qbittorrent-pia-vpn-creds
-                key: username
-          - name: VPN_PASS
-            valueFrom:
-              secretKeyRef:
-                name: qbittorrent-pia-vpn-creds
-                key: password
+          # - name: VPN_ENABLED
+          #   value:  "yes"
+          # - name: VPN_PROV
+          #   value:  "pia"
+          # - name: VPN_CLIENT
+          #   value: "openvpn"
+          # - name: ENABLE_STARTUP_SCRIPTS
+          #   value: "no"
+          # - name: ENABLE_PRIVOXY
+          #   value: "yes"
+          # - name: STRICT_PORT_FORWARD
+          #   value: "yes"
+          # - name: USERSPACE_WIREGUARD
+          #   value: "no"
+          # - name: ENABLE_SOCKS
+          #   value: "yes"
+          # - name: SOCKS_USER
+          #   value: "admin"
+          # - name: SOCKS_PASS
+          #   value: "socks"
+          # - name: LAN_NETWORK
+          #   value:  "192.168.0.0/16"
+          # - name: VPN_USER
+          #   valueFrom:
+          #     secretKeyRef:
+          #       name: qbittorrent-pia-vpn-creds
+          #       key: username
+          # - name: VPN_PASS
+          #   valueFrom:
+          #     secretKeyRef:
+          #       name: qbittorrent-pia-vpn-creds
+          #       key: password
           securityContext:
             capabilities: # Needed for VPN
               add:
@@ -93,7 +93,8 @@ spec:
           - name: qbittorrent-config
             mountPath:  /config
           - name: qbittorrent-data
-            mountPath:  /data
+            # mountPath:  /data
+            mountPath:  /downloads
           - name: qbittorrent-qbt-config
             mountPath:  /config/qBittorrent/qBittorrent.conf
             subPath:  qBittorrent.conf
@@ -110,6 +111,6 @@ spec:
         - name: qbittorrent-qbt-config
           configMap:
             name: qbittorrent-qbt-configmap
-        - name: pia-ovpn-config
-          configMap:
-            name: pia-ovpn-configmap
+        # - name: pia-ovpn-config
+        #   configMap:
+        #     name: pia-ovpn-configmap
