@@ -59,24 +59,24 @@ spec:
                 secretKeyRef:
                   name: homepage-secrets
                   key:  qbt_api_key
-            # radarr
-            - name: HOMEPAGE_VAR_RADARR_APIKEY
-              valueFrom:
-                secretKeyRef:
-                  name: homepage-secrets
-                  key:  radarr_api_key
+            # # radarr
+            # - name: HOMEPAGE_VAR_RADARR_APIKEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: homepage-secrets
+            #       key:  radarr_api_key
             # sonarr
-            - name: HOMEPAGE_VAR_SONARR_APIKEY
-              valueFrom:
-                secretKeyRef:
-                  name: homepage-secrets
-                  key:  sonarr_api_key
-            # lidarr
-            - name: HOMEPAGE_VAR_LIDARR_APIKEY
-              valueFrom:
-                secretKeyRef:
-                  name: homepage-secrets
-                  key:  lidarr_api_key
+            # - name: HOMEPAGE_VAR_SONARR_APIKEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: homepage-secrets
+            #       key:  sonarr_api_key
+            # # lidarr
+            # - name: HOMEPAGE_VAR_LIDARR_APIKEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: homepage-secrets
+            #       key:  lidarr_api_key
             # bazarr
             - name: HOMEPAGE_VAR_BAZARR_APIKEY
               valueFrom:

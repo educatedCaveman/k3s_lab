@@ -113,36 +113,36 @@
         key:  {{HOMEPAGE_VAR_QBT_APIKEY}}
         # enableLeechProgress: true # optional, defaults to false
         # enableLeechSize: true # optional, defaults to false
-  # radarr
-  - Radarr:
-      icon: radarr.svg
-      href: https://radarr.drak3.io
-      namespace:  media
-      app:  radarr
-      widget:
-        type: radarr
-        url: http://192.168.13.32:7878
-        key: {{HOMEPAGE_VAR_RADARR_APIKEY}}
-  # sonarr
-  - Sonarr:
-      icon: sonarr.svg
-      href: https://sonarr.drak3.io
-      namespace:  media
-      app:  sonarr
-      widget:
-        type: sonarr
-        url: http://192.168.13.33:8989
-        key: {{HOMEPAGE_VAR_SONARR_APIKEY}}
-  # lidarr
-  - Lidarr:
-      icon: lidarr.svg
-      href: https://lidarr.drak3.io
-      namespace:  media
-      app:  lidarr
-      widget:
-        type: lidarr
-        url: http://192.168.13.34:8686
-        key: {{HOMEPAGE_VAR_LIDARR_APIKEY}}
+  # # radarr
+  # - Radarr:
+  #     icon: radarr.svg
+  #     href: https://radarr.drak3.io
+  #     namespace:  media
+  #     app:  radarr
+  #     widget:
+  #       type: radarr
+  #       url: http://192.168.13.32:7878
+  #       key: {{HOMEPAGE_VAR_RADARR_APIKEY}}
+  # # sonarr
+  # - Sonarr:
+  #     icon: sonarr.svg
+  #     href: https://sonarr.drak3.io
+  #     namespace:  media
+  #     app:  sonarr
+  #     widget:
+  #       type: sonarr
+  #       url: http://192.168.13.33:8989
+  #       key: {{HOMEPAGE_VAR_SONARR_APIKEY}}
+  # # lidarr
+  # - Lidarr:
+  #     icon: lidarr.svg
+  #     href: https://lidarr.drak3.io
+  #     namespace:  media
+  #     app:  lidarr
+  #     widget:
+  #       type: lidarr
+  #       url: http://192.168.13.34:8686
+  #       key: {{HOMEPAGE_VAR_LIDARR_APIKEY}}
   # prowlarr
   - Prowlarr:
       icon: prowlarr.svg
